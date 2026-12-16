@@ -8,7 +8,7 @@ from reflex.components.radix.themes.base import LiteralAccentColor
 
 IMAGEN_POR_DEFECTO: Final[str] = "https://web.reflex-assets.dev/other/reflex_banner.png"
 PRESETS_MINUTOS: Final[List[int]] = [5, 10, 15, 20]
-TOTAL_DIAPOSITIVAS: Final[int] = 19  # 0 = Configuración | 1..18 = Diapositivas
+TOTAL_DIAPOSITIVAS: Final[int] = 20  # 0 = Configuración | 1..18 = Diapositivas
 
 LOGO_UMSA: Final[str] = "umsa_logo.png"
 LOGO_INFORMATICA: Final[str] = "logo_info.png"
@@ -33,6 +33,9 @@ VIDEO_RECORD_ACADEMICO: Final[str]="record_academico.mp4"
 
 VIDEO_TODO_PROCESO: Final[str]="video_final.mp4"
 
+IMAGEN_QR_SSAINSTEIN: Final[str]="qr_ssainstein.png"
+IMAGEN_QR_MANUAL_TECNICO: Final[str]="qr_manual_tecnico.png"
+IMAGEN_QR_DIAPOSITIVAS: Final[str]="qr_repo_defensa.png"
 
 
 MIN_MINUTOS: Final[int] = 1

@@ -21,6 +21,11 @@ from ..estados.estado_presentacion import (
     VIDEO_RECORD_ACADEMICO,
     VIDEO_TODO_PROCESO,
 
+    IMAGEN_QR_SSAINSTEIN,
+    IMAGEN_QR_MANUAL_TECNICO,
+    IMAGEN_QR_DIAPOSITIVAS,
+
+
 )
 from .controles_presentacion import (
     barra_numeros_diapositivas_inferior,
@@ -66,7 +71,7 @@ REQUERIMIENTOS_FUNCIONALES: Tuple[Tuple[str, str], ...] = (
     ("Gestión de usuarios y permisos", "Alta, edición y control de cuentas asignando exactamente las funciones permitidas para cada rol."),
     ("Organización académica", "Administración de periodos académicos, carreras técnicas, asignaturas, paralelos y horarios sin cruces."),
     ("Inscripción de estudiantes", "Vinculación del estudiante a su carrera e inscripción en paralelos verificando cupos y creando su acta de notas."),
-    ("Registro de calificaciones", "Carga de notas bimestrales en cinco criterios evaluativos (de 0 a 100 puntos), de forma manual o mediante plantilla Excel."),
+    ("Registro de calificaciones", "Carga de notas bimestrales en cinco criterios evaluativos (de 0 a 100 puntos), de forma manual."),
     ("Consolidación y cierre de actas", "Cálculo automático del promedio anual con nota mínima de aprobación de 61 puntos y bloqueo tras el cierre oficial."),
     ("Historial académico y récord PDF", "Consulta completa de materias aprobadas, reprobadas o pendientes y descarga del récord académico en PDF."),
     ("Alertas y registro de actividad", "Notificaciones sobre eventos relevantes y registro histórico de acciones realizadas por cada usuario."),
@@ -74,15 +79,15 @@ REQUERIMIENTOS_FUNCIONALES: Tuple[Tuple[str, str], ...] = (
 
 REQUERIMIENTOS_NO_FUNCIONALES: Tuple[Tuple[str, str], ...] = (
     ("Facilidad de uso", "Interfaz web clara, adaptable a distintos tamaños de pantalla y enfocada en las tareas diarias de cada perfil."),
-    ("Rendimiento y disponibilidad", "Respuestas ágiles en consultas y generación de reportes PDF, disponible desde cualquier navegador institucional."),
+    ("Rendimiento y disponibilidad", "Respuestas ágiles en consultas y generación de reportes PDF, disponible desde cualquier navegador web."),
     ("Seguridad y confidencialidad", "Control estricto por rol, contraseñas cifradas, manejo seguro de sesiones y protección frente a accesos indebidos."),
-    ("Integridad y respaldo de datos", "Validación de rangos de notas, conservación lógica de registros eliminados e inmutabilidad de actas cerradas."),
+    ("Integridad y respaldo de datos", "Validación de rangos de notas, conservación lógica de registros eliminados."),
 )
 
 REGLAS_ACADEMICAS: Tuple[Tuple[str, str], ...] = (
     ("Escala y nota mínima", "Todas las calificaciones se expresan de 0 a 100 puntos; el estudiante aprueba con una nota mínima de 61 puntos."),
     ("Evaluación en cuatro bimestres", "Cada bimestre evalúa asistencia (10), práctica en aula (20), investigación (20), trabajo práctico (20) y evaluación (30)."),
-    ("Cierre e inmutabilidad", "Una vez que el acta es revisada y cerrada, sus notas quedan bloqueadas para evitar modificaciones posteriores."),
+    ("Cierre de actas de notas", "Una vez que el acta es revisada y cerrada, sus notas quedan bloqueadas para evitar modificaciones posteriores."),
     ("Conservación de información", "Los registros administrativos utilizan eliminación lógica para preservar el historial académico y de auditoría."),
 )
 
@@ -529,11 +534,11 @@ def _diapositiva_12_modelo_datos() -> rx.Component:
         rx.grid(
             rx.vstack(
                 _tarjeta_texto(
-                    "Núcleo de usuarios y seguridad",
-                    "Organiza los datos personales, cuentas de acceso, vinculación con Google, roles, sesiones activas, notificaciones y bitácora de auditoría.",
+                    "Usuarios y seguridad",
+                    "Organiza los datos personales, cuentas de acceso, vinculación con Google, roles y sesiones activas",
                 ),
                 _tarjeta_texto(
-                    "Núcleo académico y calificaciones",
+                    "Académico y calificaciones",
                     "Relaciona periodos, carreras, asignaturas, paralelos, horarios, inscripciones, actas finales y las notas detalladas de los cuatro bimestres.",
                 ),
                 _tarjeta_texto(
@@ -609,7 +614,7 @@ def _diapositiva_13_a_implementacion_gestion() -> rx.Component:
 
 def _diapositiva_14_implementacion_notas_pdf() -> rx.Component:
     return rx.vstack(
-        rx.heading("13. Sistema Implementado: Notas, Actas y Récord PDF", size=EstadoPresentacion.tam_titulo),
+        rx.heading("14. Sistema Implementado: Notas, Actas y Récord PDF", size=EstadoPresentacion.tam_titulo),
         rx.grid(
             _espacio_video(
                 VIDEO_ASIGNACION_NOTAS,
@@ -634,7 +639,7 @@ def _diapositiva_14_implementacion_notas_pdf() -> rx.Component:
 
 def _diapositiva_15_pruebas() -> rx.Component:
     return rx.vstack(
-        rx.heading("14. Pruebas y Verificación Funcional", size=EstadoPresentacion.tam_titulo),
+        rx.heading("15. Pruebas y Verificación Funcional", size=EstadoPresentacion.tam_titulo),
         rx.text(
             "Se realizaron pruebas unitarias sobre los cálculos de notas, pruebas de integración entre la interfaz y PostgreSQL, y pruebas funcionales con usuarios:",
             size=EstadoPresentacion.tam_cuerpo,
@@ -665,7 +670,7 @@ def _diapositiva_15_pruebas() -> rx.Component:
 
 def _diapositiva_16_calidad_seguridad() -> rx.Component:
     return rx.vstack(
-        rx.heading("15. Calidad del Software y Seguridad", size=EstadoPresentacion.tam_titulo),
+        rx.heading("16. Calidad del Software y Seguridad", size=EstadoPresentacion.tam_titulo),
         rx.grid(
             _tarjeta_texto(
                 "Evaluación de calidad (Modelo de Barry Boehm)",
@@ -686,7 +691,7 @@ def _diapositiva_16_calidad_seguridad() -> rx.Component:
 
 def _diapositiva_17_demostracion() -> rx.Component:
     return rx.vstack(
-        rx.heading("16. Demostración del Sistema", size=EstadoPresentacion.tam_titulo),
+        rx.heading("17. Demostración del Sistema", size=EstadoPresentacion.tam_titulo),
         _espacio_video(
             VIDEO_TODO_PROCESO,
             "Registro de un nuevo usuario, inscripcion a una carrera, asignacion a un paralelo",
@@ -699,27 +704,163 @@ def _diapositiva_17_demostracion() -> rx.Component:
     )
 
 
+CONCLUSIONES_PUNTOS: Tuple[Tuple[str, str], ...] = (
+    (
+        "clipboard-check",
+        "Centraliza las calificaciones bimestrales y actas finales bajo la escala de 0 a 100 con nota mínima de aprobación de 61 puntos.",
+    ),
+    (
+        "shield-check",
+        "Aplica control de acceso por perfil, bloqueo de actas cerradas y trazabilidad mediante historial académico y auditoría.",
+    ),
+    (
+        "file-check-2",
+        "Facilita la consulta del historial académico y la emisión inmediata del récord en PDF para apoyar la toma de decisiones.",
+    ),
+)
+
+RECOMENDACIONES_PUNTOS: Tuple[Tuple[str, str], ...] = (
+    (
+        "smartphone",
+        "Evaluar en futuras etapas aplicaciones móviles nativas para consultas ágiles de horarios y calificaciones.",
+    ),
+    (
+        "trending-up",
+        "Incorporar análisis de datos académicos para identificar oportunamente estudiantes con riesgo de reprobación.",
+    ),
+
+)
+
+
+def _item_con_icono(icono: str, texto: str, color_icono: str) -> rx.Component:
+    return rx.hstack(
+        rx.icon(
+            tag=icono,
+            size=18,
+            color=rx.color(color_icono, 10),
+            flex_shrink="0",
+        ),
+        rx.text(texto, size=EstadoPresentacion.tam_cuerpo),
+        spacing="2",
+        align="start",
+        width="100%",
+    )
+
+
 def _diapositiva_18_conclusiones_cierre() -> rx.Component:
     return rx.vstack(
-        rx.heading("17. Conclusiones y Trabajo Futuro", size=EstadoPresentacion.tam_titulo),
-        rx.grid(
-            _tarjeta_texto(
-                "Conclusiones",
-                "El sistema centraliza las calificaciones bimestrales y actas finales bajo la nota mínima de 61 puntos, brindando vistas por rol, emisión inmediata del récord en PDF y respaldo histórico confiable.",
+        rx.hstack(
+            rx.icon(
+                tag="graduation-cap",
+                size=28,
+                color=rx.color(EstadoPresentacion.color_acento, 10),
             ),
-            _tarjeta_texto(
-                "Proyección y mejoras futuras",
-                "Incorporar aplicaciones móviles nativas para consultas rápidas de estudiantes y docentes, además de análisis predictivo para alertar tempranamente riesgos de reprobación.",
+            rx.heading(
+                "17. Conclusiones y Recomendaciones",
+                size=EstadoPresentacion.tam_titulo,
+            ),
+            spacing="3",
+            align="center",
+            width="100%",
+        ),
+        rx.grid(
+            rx.card(
+                rx.vstack(
+                    rx.hstack(
+                        rx.icon(
+                            tag="check-circle-2",
+                            size=20,
+                            color=rx.color(EstadoPresentacion.color_acento, 10),
+                        ),
+                        rx.heading(
+                            "Conclusiones",
+                            size=EstadoPresentacion.tam_subtitulo,
+                        ),
+                        spacing="2",
+                        align="center",
+                    ),
+                    rx.divider(),
+                    *[
+                        _item_con_icono(icono, desc, EstadoPresentacion.color_acento)
+                        for icono, desc in CONCLUSIONES_PUNTOS
+                    ],
+                    spacing="3",
+                    align_items="start",
+                    width="100%",
+                ),
+                size="3",
+                width="100%",
+            ),
+            rx.card(
+                rx.vstack(
+                    rx.hstack(
+                        rx.icon(
+                            tag="lightbulb",
+                            size=20,
+                            color=rx.color("grass", 10),
+                        ),
+                        rx.heading(
+                            "Recomendaciones y Trabajo Futuro",
+                            size=EstadoPresentacion.tam_subtitulo,
+                        ),
+                        spacing="2",
+                        align="center",
+                    ),
+                    rx.divider(),
+                    *[
+                        _item_con_icono(icono, desc, "grass")
+                        for icono, desc in RECOMENDACIONES_PUNTOS
+                    ],
+                    spacing="3",
+                    align_items="start",
+                    width="100%",
+                ),
+                size="3",
+                width="100%",
             ),
             columns="2",
             gap="1rem",
             width="100%",
         ),
+        
+        spacing="4",
+        width="100%",
+    )
+
+
+
+def _diapositiva_18_a_conclusiones_cierre() -> rx.Component:
+    return rx.vstack(
+        rx.heading("19. Enlace y recursos", size=EstadoPresentacion.tam_titulo),
+        rx.grid(
+            _espacio_imagen(
+                            IMAGEN_QR_SSAINSTEIN,
+                            "Página del INSTEIN",
+                            "Escanea el código de la página y aplicacion web",
+                            altura="350px",
+                        ),
+            # _espacio_imagen(
+            #                 IMAGEN_QR_MANUAL_TECNICO,
+            #                 "Manual técnico del INSTEIN",
+            #                 "Enlace de repositorio del manual técnico en github",
+            #                 altura="440px",
+            #             ),
+            _espacio_imagen(
+                                        IMAGEN_QR_DIAPOSITIVAS,
+                                        "Diapositivas de la defensa de proyecto de grado",
+                                        "Enlace del recurso en github",
+                                        altura="350px",
+                                    ),
+            columns="2",
+            gap="1rem",
+            width="100%",
+        ),
+
         rx.card(
             rx.hstack(
                 rx.badge("INSTEIN · UMSA", size="3", color_scheme=EstadoPresentacion.color_acento),
                 rx.text(
-                    "Muchas gracias por su atención — Quedo atento a las preguntas y observaciones del tribunal.",
+                    "Muchas gracias por su atención - Quedo atento a las preguntas y observaciones del tribunal.",
                     size=EstadoPresentacion.tam_cuerpo,
                     weight="bold",
                 ),
@@ -758,6 +899,7 @@ def contenido_diapositiva_activa() -> rx.Component:
         (17, _diapositiva_16_calidad_seguridad()),
         (18, _diapositiva_17_demostracion()),
         (19, _diapositiva_18_conclusiones_cierre()),
+        (20, _diapositiva_18_a_conclusiones_cierre()),
         pagina_configuracion(),
     )
 
