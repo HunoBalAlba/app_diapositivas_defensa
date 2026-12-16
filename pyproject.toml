@@ -1,0 +1,10 @@
+[project]
+name = "app-diapositivas-defensa"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "reflex>=0.12.0",
+    "reflex-image-zoom>=0.0.2",
+]
