@@ -16,6 +16,10 @@ LOGO_INFORMATICA: Final[str] = "logo_info.png"
 # Imágenes de presentación
 IMAGEN_INTRODUCCION_CARRERAS: Final[str] = "san_carre.jpg"
 IMAGEN_CASO_USO: Final[str] = "caso_uso.svg"
+
+IMAGEN_EVALUACION: Final[str] = "secuencia_autentica.svg"
+
+
 IMAGEN_ARQUITECTURA_SOFTWARE: Final[str]="arquite.jpeg"
 IMAGEN_DIAGRAMA_ER: Final[str]="actualizado_ER.svg"
 
