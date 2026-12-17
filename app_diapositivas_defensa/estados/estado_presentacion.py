@@ -17,7 +17,7 @@ LOGO_INFORMATICA: Final[str] = "logo_info.png"
 IMAGEN_INTRODUCCION_CARRERAS: Final[str] = "san_carre.jpg"
 IMAGEN_CASO_USO: Final[str] = "caso_uso.svg"
 IMAGEN_ARQUITECTURA_SOFTWARE: Final[str]="arquite.jpeg"
-IMAGEN_DIAGRAMA_ER: Final[str]="er_diagrama.svg"
+IMAGEN_DIAGRAMA_ER: Final[str]="actualizado_ER.svg"
 
 
 
@@ -31,7 +31,7 @@ VIDEO_INCRIBIR_PARALELO: Final[str]="incribir_paralelo.mp4"
 VIDEO_ASIGNACION_NOTAS: Final[str]="asignacion_notas.mp4" #incribir_paralelo
 VIDEO_RECORD_ACADEMICO: Final[str]="record_academico.mp4"
 
-VIDEO_TODO_PROCESO: Final[str]="video_final.mp4"
+VIDEO_TODO_PROCESO: Final[str]="demostracion_acta.mp4"
 
 IMAGEN_QR_SSAINSTEIN: Final[str]="qr_ssainstein.png"
 IMAGEN_QR_MANUAL_TECNICO: Final[str]="qr_manual_tecnico.png"
